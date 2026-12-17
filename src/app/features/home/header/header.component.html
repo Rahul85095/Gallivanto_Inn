@@ -1,0 +1,51 @@
+<div class="bg-brand-emerald px-4 py-2 text-center text-xs text-white sm:text-sm">
+  <span class="font-semibold text-amber-200">Flexible Day-Use Hourly Stays</span>
+  <span class="hidden sm:inline"> · 3, 6 &amp; 12 hours from ₹999 at Badli &amp; Rohini.</span>
+  <button
+    type="button"
+    class="ml-2 font-semibold text-amber-200 underline underline-offset-2 hover:text-white"
+    (click)="booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })"
+  >Book hourly now →</button>
+</div>
+<header class="sticky top-0 z-40 border-b border-stone-200/80 bg-brand-cream/95 backdrop-blur-md">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a class="flex items-center gap-3" href="#top" aria-label="Gallivanto Inn home" (click)="closeMenu()">
+      <img class="h-12 w-auto sm:h-14" src="/images/gallivanto-logo-dark.png" alt="Gallivanto Inn">
+      <span class="hidden border-l border-stone-300 pl-3 text-[10px] font-medium uppercase tracking-[0.18em] text-stone-600 sm:block">Badli · Rohini · Delhi</span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm font-medium text-stone-800 lg:flex" aria-label="Main navigation">
+      <a class="hover:text-brand-gold" href="#hourly-stays">Hourly Stays</a>
+      <a class="hover:text-brand-gold" href="#properties">Our Properties</a>
+      <a class="hover:text-brand-gold" href="#standard">The Standard</a>
+      <a class="hover:text-brand-gold" href="#contact">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-3 sm:flex">
+      <app-button variant="outline" (click)="booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })">
+        Hourly Booking (3/6/12 Hrs)
+      </app-button>
+      <app-button (click)="booking.openBooking({ stayType: 'overnight' })">Book a Stay</app-button>
+    </div>
+    <button
+      type="button"
+      class="rounded-xl p-2.5 text-stone-800 hover:bg-brand-sand lg:hidden"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="menuOpen.update((open) => !open)"
+    >
+      <span aria-hidden="true" class="text-xl">{{ menuOpen() ? '×' : '☰' }}</span>
+    </button>
+  </div>
+  @if (menuOpen()) {
+    <nav id="mobile-navigation" class="space-y-3 border-t border-stone-200 bg-brand-cream px-4 py-5 shadow-lg lg:hidden" aria-label="Mobile navigation">
+      <a class="block rounded-lg px-3 py-2 hover:bg-brand-sand" href="#hourly-stays" (click)="closeMenu()">Hourly Stays · From ₹999</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-brand-sand" href="#properties" (click)="closeMenu()">Our Properties · Badli &amp; Rohini</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-brand-sand" href="#standard" (click)="closeMenu()">The Gallivanto Standard</a>
+      <a class="block rounded-lg px-3 py-2 hover:bg-brand-sand" href="#contact" (click)="closeMenu()">Contact &amp; Locations</a>
+      <div class="grid gap-3 border-t border-stone-200 pt-4 sm:grid-cols-2">
+        <app-button variant="cta-gold" (click)="closeMenu(); booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })">Hourly Booking</app-button>
+        <app-button (click)="closeMenu(); booking.openBooking({ stayType: 'overnight' })">Book Overnight Stay</app-button>
+      </div>
+    </nav>
+  }
+</header>

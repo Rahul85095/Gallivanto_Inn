@@ -1,0 +1,265 @@
+<div class="min-h-screen bg-brand-cream">
+  <header class="border-b border-stone-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <a routerLink="/" class="flex items-center gap-3" aria-label="Return to Gallivanto Inn home">
+        <img class="h-12 w-auto sm:h-14" src="/images/gallivanto-logo-dark.png" alt="Gallivanto Inn">
+        <span class="text-sm text-stone-600">
+          @if (selectedProperty(); as property) {
+            {{ property.address }}
+          } @else {
+            Badli · Rohini · Delhi
+          }
+        </span>
+      </a>
+      <nav class="flex flex-wrap gap-5 text-sm font-medium text-stone-700" aria-label="Booking information">
+        <a class="hover:text-brand-emerald" href="/#properties">Property info</a>
+        <a class="hover:text-brand-emerald" href="/#standard">Facilities</a>
+        <a class="hover:text-brand-emerald" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  @if (!currentRequest()) {
+    <main class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <div class="rounded-3xl border border-stone-200 bg-white p-8 shadow-soft sm:p-12">
+        <span class="text-4xl" aria-hidden="true">⌂</span>
+        <h1 class="mt-4 font-serif text-3xl font-bold text-stone-800">Start with your stay details</h1>
+        <p class="mt-3 text-stone-600">Choose a property, stay type, and date first. Your selection will be carried into this secure booking review.</p>
+        <a class="mt-7 inline-flex rounded-xl bg-brand-emerald px-5 py-3 font-semibold text-white hover:bg-brand-dark" routerLink="/">Back to Gallivanto Inn</a>
+      </div>
+    </main>
+  } @else {
+    <main class="pb-20">
+      <section class="bg-brand-emerald text-white">
+        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Your reservation</p>
+              <h1 class="mt-1 font-serif text-3xl font-bold sm:text-4xl">Choose your room &amp; review</h1>
+            </div>
+            <ol class="flex flex-wrap items-center gap-2 text-xs font-semibold sm:text-sm" aria-label="Booking progress">
+              <li class="rounded-full bg-white px-3 py-1.5 text-brand-emerald">1 · Stay details</li>
+              <li class="text-amber-200" aria-hidden="true">→</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">2 · Room &amp; meals</li>
+              <li class="text-amber-200" aria-hidden="true">→</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">3 · Review &amp; payment</li>
+            </ol>
+          </div>
+
+          <form class="mt-6 grid grid-cols-1 items-end gap-3 rounded-2xl bg-white p-3 text-stone-800 sm:grid-cols-2 lg:grid-cols-12" [formGroup]="datesForm" aria-label="Stay dates and property">
+            <label class="space-y-1 text-xs font-semibold uppercase tracking-wide text-stone-600 lg:col-span-3">
+              Property
+              <select class="field-control" [value]="currentRequest()?.propertyId" (change)="onPropertyChange($event)">
+                @for (property of properties; track property.id) {
+                  <option [value]="property.id">{{ property.name }}</option>
+                }
+              </select>
+            </label>
+            <label class="space-y-1 text-xs font-semibold uppercase tracking-wide text-stone-600 lg:col-span-2">
+              Check-in
+              <input class="field-control" type="date" [min]="today" formControlName="checkInDate" />
+            </label>
+            @if (currentRequest()?.stayType === 'overnight') {
+              <label class="space-y-1 text-xs font-semibold uppercase tracking-wide text-stone-600 lg:col-span-2">
+                Check-out
+                <input class="field-control" type="date" [min]="datesForm.controls.checkInDate.value" formControlName="checkOutDate" />
+              </label>
+            } @else {
+              <div class="space-y-1 text-xs font-semibold uppercase tracking-wide text-stone-600 lg:col-span-2">
+                Day-use duration
+                <span class="field-control block bg-brand-sand">{{ quote()?.planName }}</span>
+              </div>
+            }
+            <label class="space-y-1 text-xs font-semibold uppercase tracking-wide text-stone-600 lg:col-span-2">
+              Arrival time
+              <select class="field-control" formControlName="checkInTime">
+                @for (time of checkInTimes; track time) { <option [value]="time">{{ time }}</option> }
+              </select>
+            </label>
+            <div class="lg:col-span-3">
+              <p class="rounded-xl bg-brand-sand px-4 py-3 text-sm font-semibold text-brand-emerald">
+                @if (currentRequest()?.stayType === 'overnight') {
+                  {{ quote()?.nights }} night{{ quote()?.nights === 1 ? '' : 's' }}
+                } @else {
+                  Flexible hourly stay
+                }
+                <span class="ml-1 font-normal text-stone-600">· Availability confirmed by property</span>
+              </p>
+            </div>
+          </form>
+          @if (datesForm.hasError('invalidDateRange') && datesForm.controls.checkOutDate.touched) {
+            <p class="mt-2 text-sm font-medium text-amber-100" role="alert">Check-out must be after check-in.</p>
+          }
+        </div>
+      </section>
+
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <section class="space-y-5 lg:col-span-8" aria-labelledby="room-selection-title">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="room-selection-title" class="font-serif text-2xl font-bold text-stone-800">Stay options</h2>
+              <p class="mt-1 text-sm text-stone-600">Choose a room rate. Availability is confirmed directly with the property.</p>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-3 py-2">
+              <span class="text-sm font-semibold text-stone-700">Rooms</span>
+              <button type="button" class="h-8 w-8 rounded-lg border border-stone-300 font-bold text-brand-emerald hover:bg-brand-sand disabled:opacity-40" aria-label="Remove one room" [disabled]="booking.roomCount() <= 1" (click)="booking.setRoomCount(booking.roomCount() - 1)">−</button>
+              <output class="min-w-4 text-center text-sm font-bold" aria-live="polite">{{ booking.roomCount() }}</output>
+              <button type="button" class="h-8 w-8 rounded-lg border border-stone-300 font-bold text-brand-emerald hover:bg-brand-sand disabled:opacity-40" aria-label="Add one room" [disabled]="booking.roomCount() >= 4" (click)="booking.setRoomCount(booking.roomCount() + 1)">+</button>
+            </div>
+          </div>
+
+          @if (currentRequest()?.stayType === 'hourly') {
+            @for (stay of hourlyPackages; track stay.id) {
+              <article class="overflow-hidden rounded-2xl border bg-white shadow-soft transition" [class]="currentRequest()?.packageId === stay.id ? 'border-brand-emerald ring-2 ring-brand-emerald/20' : 'border-stone-200'">
+                <div class="grid sm:grid-cols-[180px_1fr_auto]">
+                  <img class="h-40 w-full object-cover sm:h-full" [src]="selectedProperty()?.image" [alt]="selectedProperty()?.name + ' room'" loading="lazy" />
+                  <div class="p-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-emerald">{{ stay.label }}</span>
+                    <h3 class="mt-1 font-serif text-2xl font-bold text-stone-800">{{ stay.duration }} Day-use Room</h3>
+                    <p class="mt-2 text-sm text-stone-600">{{ stay.description }}</p>
+                    <p class="mt-3 text-xs text-stone-600">Private room · Wi-Fi · Flexible check-in</p>
+                  </div>
+                  <div class="flex flex-row items-center justify-between gap-4 border-t border-stone-100 p-5 sm:flex-col sm:items-end sm:border-l sm:border-t-0">
+                    <p class="text-right"><span class="block font-serif text-2xl font-bold text-stone-800">₹{{ stay.price | number }}</span><span class="text-xs text-stone-600">per room / session</span></p>
+                    <button type="button" class="rounded-xl px-4 py-2 text-sm font-semibold transition" [class]="currentRequest()?.packageId === stay.id ? 'bg-brand-emerald text-white' : 'border border-brand-emerald text-brand-emerald hover:bg-brand-sand'" [attr.aria-pressed]="currentRequest()?.packageId === stay.id" (click)="selectPlan(stay.id)">
+                      {{ currentRequest()?.packageId === stay.id ? 'Selected' : 'Select stay' }}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          } @else {
+            @for (room of roomTypes; track room.id) {
+              <article class="overflow-hidden rounded-2xl border bg-white shadow-soft transition" [class]="currentRequest()?.packageId === room.id ? 'border-brand-emerald ring-2 ring-brand-emerald/20' : 'border-stone-200'">
+                <div class="grid sm:grid-cols-[180px_1fr_auto]">
+                  <img class="h-40 w-full object-cover sm:h-full" [src]="selectedProperty()?.image" [alt]="selectedProperty()?.name + ' room'" loading="lazy" />
+                  <div class="p-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-emerald">Comfortable private stay</span>
+                    <h3 class="mt-1 font-serif text-2xl font-bold text-stone-800">{{ room.name }}</h3>
+                    <p class="mt-2 text-sm text-stone-600">A welcoming retreat with a comfortable bed, private bathroom, Wi-Fi, and thoughtful essentials.</p>
+                    <p class="mt-3 text-xs text-stone-600">Up to 2 guests · Air conditioning · En-suite bathroom</p>
+                  </div>
+                  <div class="flex flex-row items-center justify-between gap-4 border-t border-stone-100 p-5 sm:flex-col sm:items-end sm:border-l sm:border-t-0">
+                    <p class="text-right"><span class="block font-serif text-2xl font-bold text-stone-800">₹{{ room.price | number }}</span><span class="text-xs text-stone-600">per room / night</span></p>
+                    <button type="button" class="rounded-xl px-4 py-2 text-sm font-semibold transition" [class]="currentRequest()?.packageId === room.id ? 'bg-brand-emerald text-white' : 'border border-brand-emerald text-brand-emerald hover:bg-brand-sand'" [attr.aria-pressed]="currentRequest()?.packageId === room.id" (click)="selectPlan(room.id)">
+                      {{ currentRequest()?.packageId === room.id ? 'Selected' : 'Select room' }}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          }
+
+          @if (currentRequest()?.stayType === 'overnight') {
+            <section class="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6" aria-labelledby="meal-plan-title">
+              <div class="mb-4">
+                <h3 id="meal-plan-title" class="font-serif text-xl font-bold text-stone-800">Choose a meal plan</h3>
+                <p class="mt-1 text-sm text-stone-600">Optional add-ons are estimated per room, per night.</p>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                @for (meal of mealPlans; track meal.id) {
+                  <button type="button" class="rounded-xl border p-4 text-left transition" [class]="booking.mealPlanId() === meal.id ? 'border-brand-emerald bg-brand-sand ring-1 ring-brand-emerald' : 'border-stone-200 hover:border-brand-emerald/50'" [attr.aria-pressed]="booking.mealPlanId() === meal.id" (click)="selectMealPlan(meal)">
+                    <span class="block text-sm font-bold text-stone-800">{{ meal.name }}</span>
+                    <span class="mt-1 block text-xs text-stone-600">{{ meal.description }}</span>
+                    <span class="mt-3 block text-sm font-semibold text-brand-emerald">{{ meal.pricePerRoomPerNight === 0 ? 'Included' : '+ ₹' + meal.pricePerRoomPerNight + ' / night' }}</span>
+                  </button>
+                }
+              </div>
+            </section>
+          }
+        </section>
+
+        <aside class="space-y-5 lg:col-span-4" aria-label="Reservation summary and payment">
+          <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-soft">
+            <h2 class="bg-brand-emerald px-5 py-3 text-lg font-bold text-white">Promo code</h2>
+            <div class="p-5">
+              <form class="flex gap-2" (submit)="$event.preventDefault(); applyPromo()">
+                <label class="sr-only" for="promo-code">Promo code</label>
+                <input id="promo-code" class="field-control min-w-0 flex-1" [formControl]="promoControl" placeholder="Enter code" maxlength="24" autocomplete="off" />
+                <button type="submit" class="rounded-xl bg-brand-gold px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-gold-hover disabled:opacity-50" [disabled]="promoControl.invalid">Apply</button>
+              </form>
+              @if (promoMessage()) {
+                <p class="mt-3 text-xs" [class]="booking.promoApplied() ? 'text-emerald-800' : 'text-amber-800'" role="status">{{ promoMessage() }}</p>
+              }
+              <p class="mt-3 text-xs leading-relaxed text-stone-500">Preview code: <strong>WELCOME10</strong>. Final eligibility and discounts must be verified by the property before confirmation.</p>
+            </div>
+          </section>
+
+          <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-soft">
+            <h2 class="bg-brand-emerald px-5 py-3 text-lg font-bold text-white">Reservation summary</h2>
+            @if (quote(); as total) {
+              <div class="space-y-4 p-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <span class="block text-xs text-stone-500">Check-in</span>
+                    <strong class="mt-1 block text-sm text-stone-800">{{ formatDate(currentRequest()!.date) }}</strong>
+                    <span class="text-xs text-stone-600">{{ currentRequest()!.time }}</span>
+                  </div>
+                  @if (currentRequest()?.stayType === 'overnight') {
+                    <span class="rounded-md bg-blue-600 px-2 py-1 text-xs font-bold text-white">{{ total.nights }} night{{ total.nights === 1 ? '' : 's' }}</span>
+                    <div class="text-right">
+                      <span class="block text-xs text-stone-500">Check-out</span>
+                      <strong class="mt-1 block text-sm text-stone-800">{{ formatDate(currentRequest()!.checkoutDate ?? '') }}</strong>
+                    </div>
+                  }
+                </div>
+                <div class="border-t border-stone-200 pt-4">
+                  <p class="font-semibold text-stone-800">{{ selectedProperty()?.name }}</p>
+                  <p class="mt-1 text-xs text-stone-600">{{ total.planName }} · {{ booking.roomCount() }} room{{ booking.roomCount() === 1 ? '' : 's' }}</p>
+                  @if (currentRequest()?.stayType === 'overnight') {
+                    <p class="mt-1 text-xs text-stone-600">{{ total.mealPlanName }}</p>
+                  }
+                  <p class="mt-1 text-xs text-stone-600">Guest: {{ currentRequest()?.guestName }}</p>
+                </div>
+                <dl class="space-y-2 border-t border-stone-200 pt-4 text-sm">
+                  <div class="flex justify-between gap-3"><dt class="text-stone-600">Room charges</dt><dd class="font-medium">₹{{ total.roomSubtotal | number }}</dd></div>
+                  @if (total.mealSubtotal > 0) {
+                    <div class="flex justify-between gap-3"><dt class="text-stone-600">Meal plan</dt><dd class="font-medium">₹{{ total.mealSubtotal | number }}</dd></div>
+                  }
+                  @if (total.discount > 0) {
+                    <div class="flex justify-between gap-3"><dt class="text-stone-600">WELCOME10 preview</dt><dd class="font-medium text-emerald-700">− ₹{{ total.discount | number }}</dd></div>
+                  }
+                  <div class="flex justify-between gap-3"><dt class="text-stone-600">Taxes &amp; property charges</dt><dd class="text-right text-xs text-stone-500">Confirmed by property</dd></div>
+                  <div class="flex justify-between gap-3 border-t border-stone-200 pt-3 text-base"><dt class="font-bold text-stone-800">Estimated total*</dt><dd class="font-bold text-stone-900">₹{{ total.beforeTax | number }}</dd></div>
+                </dl>
+                <p class="text-[11px] leading-relaxed text-stone-500">*Estimate before applicable taxes. Final pricing and availability are confirmed by the hotel. No payment is collected on this page.</p>
+              </div>
+            }
+          </section>
+
+          <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-soft">
+            <h2 class="bg-brand-emerald px-5 py-3 text-lg font-bold text-white">Payment preference</h2>
+            <div class="space-y-3 p-5">
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-emerald bg-brand-sand p-4">
+                <input class="mt-1 accent-brand-emerald" type="radio" name="payment" checked (change)="booking.setPaymentMethod('pay-at-property')" />
+                <span>
+                  <strong class="block text-sm text-stone-800">Pay at the property</strong>
+                  <span class="mt-1 block text-xs text-stone-600">Request the reservation now; pay the hotel directly after the final amount is confirmed.</span>
+                </span>
+              </label>
+              <label class="flex cursor-not-allowed items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-4 opacity-70">
+                <input class="mt-1" type="radio" name="payment" disabled />
+                <span>
+                  <strong class="block text-sm text-stone-700">Secure online payment</strong>
+                  <span class="mt-1 block text-xs text-stone-500">Unavailable until the hotel connects its hosted payment gateway.</span>
+                </span>
+              </label>
+              @if (!requestReady()) {
+                <app-button [fullWidth]="true" variant="cta-gold" [disabled]="datesForm.invalid" (click)="prepareRequest()">Prepare booking request</app-button>
+                <p class="text-center text-[11px] text-stone-500">You will review the request in WhatsApp before sending it.</p>
+              } @else {
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4" role="status">
+                  <p class="text-sm font-bold text-emerald-900">Request ready · Not yet confirmed</p>
+                  <p class="mt-1 text-xs leading-relaxed text-emerald-800">No reservation or payment has been sent. Message the property to confirm room availability and final charges.</p>
+                </div>
+                <a class="flex w-full items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800" [href]="whatsappHref()" target="_blank" rel="noopener noreferrer">Continue with WhatsApp</a>
+                <a class="block text-center text-xs font-semibold text-stone-600 underline" [href]="'tel:' + selectedProperty()?.phone?.replaceAll(' ', '')">Call {{ selectedProperty()?.phone }}</a>
+              }
+            </div>
+          </section>
+          <a class="block text-center text-sm font-semibold text-brand-emerald underline underline-offset-2" routerLink="/">← Back to Gallivanto Inn</a>
+        </aside>
+      </div>
+    </main>
+  }
+</div>

@@ -1,0 +1,15 @@
+<app-site-header />
+<main>
+  <app-hero-booking-widget />
+  <app-hourly-packages />
+  <app-properties-section />
+  <app-brand-standards />
+</main>
+<app-site-footer />
+<div class="fixed bottom-4 right-4 z-30">
+  <app-button variant="cta-gold" (click)="booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })">
+    <span class="relative h-2.5 w-2.5 rounded-full bg-white before:absolute before:inset-0 before:animate-ping before:rounded-full before:bg-white"></span>
+    <span>Hourly Stay · From ₹999</span>
+  </app-button>
+</div>
+<app-booking-modal />

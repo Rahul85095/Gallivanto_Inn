@@ -1,0 +1,79 @@
+<section id="top" class="relative isolate overflow-hidden bg-brand-dark">
+  <img
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55"
+    src="/images/hero-room.jpg"
+    alt=""
+    fetchpriority="high"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/70 via-brand-dark/80 to-brand-cream"></div>
+  <div class="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-24 lg:pt-24">
+    <div class="max-w-3xl text-white">
+      <span class="mb-6 inline-flex rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-xs font-medium text-amber-200 backdrop-blur sm:text-sm">
+        Two Locations · One Standard of Comfort · Hourly &amp; Overnight Stays
+      </span>
+      <h1 class="font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+        Thoughtful stays.<br /><span class="text-amber-200">Warm hospitality.</span>
+      </h1>
+      <p class="mb-8 mt-5 max-w-2xl text-base leading-relaxed text-stone-100 sm:text-lg">
+        Discover comfortable rooms in <strong>Badli</strong> and <strong>Rohini</strong> — with flexible day-use bookings, restful overnight stays, and thoughtful service across Delhi.
+      </p>
+      <div class="mb-12 flex flex-wrap gap-3">
+        <app-button variant="cta-gold" (click)="booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })">Book Hourly Stay · From ₹999</app-button>
+        <a class="rounded-xl border border-white/35 bg-white/10 px-5 py-3 font-semibold text-white backdrop-blur transition hover:bg-white/20" href="#properties">Explore Properties</a>
+      </div>
+    </div>
+
+    <section class="max-w-6xl rounded-3xl border border-white/60 bg-white p-4 text-stone-800 shadow-card sm:p-6 lg:p-7" aria-label="Quick booking">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+        <div class="inline-flex gap-1 rounded-xl bg-brand-sand p-1" role="tablist" aria-label="Stay type">
+          <button type="button" role="tab" [attr.aria-selected]="mode() === 'hourly'" [class]="mode() === 'hourly' ? 'rounded-lg bg-brand-emerald px-4 py-2 text-sm font-semibold text-white shadow-sm' : 'rounded-lg px-4 py-2 text-sm font-semibold text-stone-700'" (click)="setMode('hourly')">Hourly Stay</button>
+          <button type="button" role="tab" [attr.aria-selected]="mode() === 'overnight'" [class]="mode() === 'overnight' ? 'rounded-lg bg-brand-emerald px-4 py-2 text-sm font-semibold text-white shadow-sm' : 'rounded-lg px-4 py-2 text-sm font-semibold text-stone-700'" (click)="setMode('overnight')">Overnight Stay</button>
+        </div>
+        <p class="text-xs text-stone-600 sm:text-sm"><span aria-hidden="true" class="text-emerald-700">●</span> Instant request · Pay at hotel · Local ID accepted</p>
+      </div>
+      <form class="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-12" [formGroup]="form" (ngSubmit)="submit()">
+        <label class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 lg:col-span-3">
+          Select Location
+          <select class="field-control" formControlName="propertyId">
+            <option value="badli">Gallivanto Inn – Badli</option>
+            <option value="rohini">Gallivanto Inn – Rohini</option>
+          </select>
+        </label>
+        @if (mode() === 'hourly') {
+          <label class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 lg:col-span-3">
+            Hourly Slot
+            <select class="field-control" formControlName="packageId">
+              @for (stay of packages; track stay.id) {
+                <option [value]="stay.id">{{ stay.duration }} — ₹{{ stay.price | number }} + taxes</option>
+              }
+            </select>
+          </label>
+        } @else {
+          <label class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 lg:col-span-3">
+            Room Type
+            <select class="field-control" formControlName="roomType">
+              @for (room of roomTypes; track room.id) {
+                <option [value]="room.id">{{ room.name }} — ₹{{ room.price | number }}/night</option>
+              }
+            </select>
+          </label>
+        }
+        <label class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 lg:col-span-2">
+          Check-in Date
+          <input class="field-control" type="date" [min]="today" formControlName="date" />
+        </label>
+        <label class="space-y-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 lg:col-span-2">
+          Check-in Time
+          <select class="field-control" formControlName="time">
+            @for (time of times; track time) { <option [value]="time">{{ time }}</option> }
+          </select>
+        </label>
+        <div class="sm:col-span-2 lg:col-span-2">
+          <app-button type="submit" variant="cta-gold" [fullWidth]="true">
+            {{ mode() === 'hourly' ? 'Book Hourly Slot' : 'Book Overnight' }} →
+          </app-button>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>

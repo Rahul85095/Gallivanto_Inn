@@ -1,0 +1,45 @@
+<section id="hourly-stays" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+  <div class="mx-auto mb-14 max-w-3xl text-center">
+    <app-badge>Pay only for the hours you stay</app-badge>
+    <h2 class="mt-4 font-serif text-3xl font-bold leading-tight text-stone-800 sm:text-4xl lg:text-5xl">Flexible Day-Use &amp; Hourly Stays</h2>
+    <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">
+      Enjoy a quiet, welcoming room for the hours you need. Thoughtful options for transit layovers, work-from-hotel sessions, appointments, or a refreshing break in North Delhi.
+    </p>
+  </div>
+  <div class="grid grid-cols-1 gap-7 md:grid-cols-3 lg:gap-8">
+    @for (stay of packages; track stay.id) {
+      <app-card [surface]="stay.popular ? 'dark' : 'light'" class="relative">
+        <div class="flex h-full flex-col justify-between p-7 sm:p-8">
+          @if (stay.popular) {
+            <div class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-gold px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-white shadow">Most Popular Day-Use</div>
+          }
+          <div>
+            <div class="mb-4 mt-1 flex items-center justify-between gap-2">
+              <app-badge [tone]="stay.popular ? 'gold' : 'neutral'">{{ stay.label }}</app-badge>
+              <span class="text-xs font-semibold" [class]="stay.popular ? 'text-amber-200' : 'text-brand-emerald'">
+                {{ stay.popular ? 'Guest favourite' : 'Available 24×7' }}
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold">{{ stay.duration }} Stay</h3>
+            <p class="mt-1 text-sm" [class]="stay.popular ? 'text-stone-200' : 'text-stone-600'">{{ stay.description }}</p>
+            <div class="mt-6 flex items-baseline gap-2 border-b pb-6" [class]="stay.popular ? 'border-white/20' : 'border-stone-200'">
+              <span class="font-serif text-4xl font-bold" [class]="stay.popular ? 'text-amber-200' : 'text-stone-800'">₹{{ stay.price | number }}</span>
+              <span class="text-xs" [class]="stay.popular ? 'text-stone-200' : 'text-stone-600'">/ {{ stay.duration.toLowerCase() }} · basic amenities</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm">
+              @for (feature of stay.features; track feature) {
+                <li class="flex items-start gap-2.5">
+                  <span aria-hidden="true" [class]="stay.popular ? 'text-amber-200' : 'text-brand-emerald'">✓</span>
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+          <app-button class="mt-8" [fullWidth]="true" [variant]="stay.popular ? 'cta-gold' : 'outline'" (click)="book(stay.id)">
+            Book {{ stay.duration }} · ₹{{ stay.price | number }}
+          </app-button>
+        </div>
+      </app-card>
+    }
+  </div>
+</section>

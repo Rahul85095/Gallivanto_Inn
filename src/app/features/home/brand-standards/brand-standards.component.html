@@ -1,0 +1,29 @@
+<section id="standard" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+  <div class="mx-auto mb-14 max-w-3xl text-center">
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Why guests choose us</p>
+    <h2 class="font-serif text-3xl font-bold text-stone-800 sm:text-4xl lg:text-5xl">The Gallivanto Standard</h2>
+    <p class="mt-4 text-base text-stone-600 sm:text-lg">Whether you visit for a few hours or stay for a week, every stay is backed by our four hospitality promises.</p>
+  </div>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+    @for (pillar of pillars; track pillar.title) {
+      <app-card>
+        <div class="h-full p-7">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-sand text-2xl text-brand-emerald" aria-hidden="true">{{ pillar.icon }}</div>
+          <h3 class="mb-2.5 font-serif text-xl font-bold">{{ pillar.title }}</h3>
+          <p class="text-sm leading-relaxed text-stone-600">{{ pillar.text }}</p>
+        </div>
+      </app-card>
+    }
+  </div>
+  <div class="mt-14 flex flex-col items-center justify-between gap-8 rounded-3xl bg-brand-emerald p-8 text-white shadow-card sm:p-10 lg:flex-row lg:p-12">
+    <div class="max-w-2xl text-center lg:text-left">
+      <span class="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">Need a room today?</span>
+      <h3 class="font-serif text-2xl font-bold leading-snug sm:text-3xl">Flexible reservations at Badli &amp; Rohini</h3>
+      <p class="mt-2 text-sm text-stone-200 sm:text-base">Choose a 3-hour, 6-hour, 12-hour, or overnight stay. Direct hotel rates, with no middleman commission.</p>
+    </div>
+    <div class="flex shrink-0 flex-wrap justify-center gap-3">
+      <app-button variant="cta-gold" (click)="booking.openBooking({ stayType: 'hourly', packageId: '3-hours' })">Book Hourly Slot</app-button>
+      <app-button variant="outline" (click)="booking.openBooking({ stayType: 'overnight' })">Book Overnight</app-button>
+    </div>
+  </div>
+</section>

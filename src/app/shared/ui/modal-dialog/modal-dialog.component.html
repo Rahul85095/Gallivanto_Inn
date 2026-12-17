@@ -1,0 +1,9 @@
+<dialog
+  #dialog
+  class="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-stone-200 bg-white p-0 text-stone-800 shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+  [attr.aria-labelledby]="labelledBy()"
+  (click)="handleBackdrop($event)"
+  (close)="closed.emit()"
+>
+  <ng-content />
+</dialog>

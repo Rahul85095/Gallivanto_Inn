@@ -1,0 +1,94 @@
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --brand-dark: #14261e;
+  --brand-emerald: #1e3d2f;
+  --brand-gold: #c6934b;
+  --brand-gold-hover: #b38038;
+  --brand-cream: #f9f7f2;
+  --brand-sand: #efece6;
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --border-subtle: #e7e5e4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--brand-cream);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--brand-cream);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.field-control {
+  display: block;
+  width: 100%;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.75rem;
+  background: rgb(249 247 242 / 0.85);
+  padding: 0.7rem 0.875rem;
+  color: #292524;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-control:focus {
+  border-color: var(--brand-emerald);
+  box-shadow: 0 0 0 3px rgb(30 61 47 / 0.14);
+}
+
+.field-control[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
