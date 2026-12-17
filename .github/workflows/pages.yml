@@ -43,7 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages
           git worktree add /tmp/gh-pages origin/gh-pages
-          rsync -a --delete dist/gallivanto-inn/browser/ /tmp/gh-pages/
+          rsync -a --delete --exclude=.git dist/gallivanto-inn/browser/ /tmp/gh-pages/
           git -C /tmp/gh-pages add --all
           if git -C /tmp/gh-pages diff --cached --quiet; then
             echo "No site changes to publish."
