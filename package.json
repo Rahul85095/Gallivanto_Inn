@@ -27,6 +27,7 @@
     "@angular/build": "^21.2.17",
     "@angular/cli": "^21.2.17",
     "@angular/compiler-cli": "^21.2.0",
+    "angular-cli-ghpages": "^3.1.2",
     "autoprefixer": "^10.7.1",
     "jsdom": "^28.0.0",
     "postcss": "^8.5.35",
