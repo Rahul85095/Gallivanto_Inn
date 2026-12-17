@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallivanto Inn — Hourly & Overnight Hotel Stays in Delhi (Badli & Rohini)</title>
+  <meta name="description" content="Comfortable stays & warm hospitality in Delhi across Badli and Rohini. Book flexible 3, 6 & 12-hour day-use rooms or overnight stays at Gallivanto Inn." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            sand: '#F2EDE4',
+            espresso: '#1E1C1A',
+            muted: '#5C5752',
+            amberwarm: '#B45309',
+            amberrich: '#C27803',
+            forest: '#1F3A3D',
+            forestdark: '#15292B',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(30, 28, 26, 0.08)',
+            card: '0 18px 40px -15px rgba(30, 28, 26, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E1C1A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom subtle pattern overlay */
+    .hero-gradient {
+      background: linear-gradient(180deg, rgba(21, 41, 43, 0.72) 0%, rgba(30, 28, 26, 0.65) 55%, rgba(250, 248, 245, 1) 100%);
+    }
+    /* Pulse animation for hourly badge */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #F59E0B;
+      animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberwarm selection:text-white">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-forest text-white text-xs sm:text-sm py-2 px-4 text-center border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="inline-flex items-center gap-1.5 font-medium text-amber-300">
+        <i class="fa-regular fa-clock"></i> Flexible Day-Use Hourly Stays Available!
+      </span>
+      <span class="text-white/85">Pay only for 3 Hrs (₹999), 6 Hrs (₹1,499) or 12 Hrs (₹2,199) at Badli & Rohini.</span>
+      <button onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })" class="underline font-semibold text-amber-200 hover:text-white transition">
+        Book Hourly Now &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-forest text-amber-300 flex items-center justify-center shadow-sm group-hover:bg-forestdark transition">
+            <span class="font-serif-display text-2xl font-bold tracking-tight">G</span>
+          </div>
+          <div>
+            <span class="font-serif-display text-xl sm:text-2xl font-bold text-espresso tracking-tight block leading-none">
+              Gallivanto Inn
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium block mt-1">
+              New Delhi · Boutique Stays
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-espresso/85">
+          <a href="#hourly-stays" class="hover:text-amberwarm transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amberwarm"></span> Hourly Stays
+          </a>
+          <a href="#properties" class="hover:text-amberwarm transition">Our Properties</a>
+          <a href="#standard" class="hover:text-amberwarm transition">The Standard</a>
+          <a href="#contact" class="hover:text-amberwarm transition">Contact</a>
+        </nav>
+
+        <!-- Dual Header CTAs -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button
+            onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-amber-100/90 hover:bg-amber-200/90 text-amberwarm border border-amber-300/80 text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            <span class="relative flex h-2.5 w-2.5 pulse-dot">
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberwarm"></span>
+            </span>
+            Hourly Booking (3/6/12 Hrs)
+          </button>
+
+          <button
+            onclick="openBookingModal({ stayType: 'overnight' })"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest hover:bg-forestdark text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            Book a Stay
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-espresso hover:bg-sand transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-stone-200 px-4 pt-4 pb-6 space-y-4 shadow-lg">
+      <div class="flex flex-col space-y-3 text-base font-medium text-espresso">
+        <a href="#hourly-stays" class="mobile-link py-1.5 px-3 rounded-lg hover:bg-sand flex items-center justify-between">
+          <span>Hourly Stays (3 / 6 / 12 Hrs)</span>
+          <span class="text-xs bg-amber-100 text-amberwarm px-2 py-0.5 rounded-full font-semibold">From ₹999</span>
+        </a>
+        <a href="#properties" class="mobile-link py-1.5 px-3 rounded-lg hover:bg-sand">Our Properties (Badli & Rohini)</a>
+        <a href="#standard" class="mobile-link py-1.5 px-3 rounded-lg hover:bg-sand">The Gallivanto Standard</a>
+        <a href="#contact" class="mobile-link py-1.5 px-3 rounded-lg hover:bg-sand">Contact & Locations</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-stone-200">
+        <button
+          onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+          class="w-full py-3 px-4 rounded-xl bg-amberwarm text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+        >
+          <i class="fa-regular fa-clock"></i> Hourly Booking (3/6/12 Hrs)
+        </button>
+        <button
+          onclick="openBookingModal({ stayType: 'overnight' })"
+          class="w-full py-3 px-4 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+        >
+          <i class="fa-solid fa-bed"></i> Book Overnight Stay
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden">
+    <!-- Background Image with Warm Hospitality Overlay -->
+    <div class="relative min-h-[620px] lg:min-h-[660px] flex items-center">
+      <img
+        src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80"
+        onerror="this.src='https://placehold.co/1920x900/1F3A3D/FAF8F5?text=Gallivanto+Inn+Delhi'"
+        alt="Comfortable luxury room at Gallivanto Inn Delhi"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 hero-gradient"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:py-20 w-full">
+        <div class="max-w-3xl text-white">
+          <!-- Pill Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-amber-200 mb-6">
+            <i class="fa-solid fa-location-dot text-amber-300"></i>
+            <span>Two Locations · One Standard of Comfort · Hourly & Overnight Stays</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.15] tracking-tight text-white mb-5">
+            Welcome to Gallivanto Inn — Comfortable Stays &amp; Warm Hospitality in Delhi
+          </h1>
+
+          <!-- Subtext -->
+          <p class="text-base sm:text-lg text-stone-100/95 leading-relaxed max-w-2xl mb-8 font-normal">
+            Thoughtfully designed rooms across <strong class="text-white font-semibold">Badli (North Delhi)</strong> and <strong class="text-white font-semibold">Rohini (North-West Delhi)</strong>. Ideal for business travellers, transit layovers, flexible day-use hourly bookings, and restful overnight stays.
+          </p>
+
+          <!-- Quick Action Pills in Hero -->
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <button
+              onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+              class="px-6 py-3.5 rounded-full bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm sm:text-base transition shadow-lg flex items-center gap-2"
+            >
+              <i class="fa-regular fa-clock"></i> Book Hourly Room (From ₹999)
+            </button>
+            <a
+              href="#properties"
+              class="px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm sm:text-base transition"
+            >
+              Explore Badli &amp; Rohini
+            </a>
+          </div>
+        </div>
+
+        <!-- ==================== QUICK INTERACTIVE BOOKING BAR ==================== -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-card border border-stone-200/90 p-4 sm:p-6 lg:p-7 max-w-6xl">
+          <!-- Booking Mode Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-stone-200">
+            <div class="inline-flex p-1 rounded-xl bg-sand">
+              <button
+                type="button"
+                id="tab-hourly"
+                onclick="setHeroTab('hourly')"
+                class="px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-forest text-white shadow-sm flex items-center gap-2"
+              >
+                <i class="fa-regular fa-clock"></i> Hourly Stay (Day Use)
+              </button>
+              <button
+                type="button"
+                id="tab-overnight"
+                onclick="setHeroTab('overnight')"
+                class="px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center gap-2"
+              >
+                <i class="fa-solid fa-moon"></i> Overnight Stay
+              </button>
+            </div>
+
+            <div class="text-xs sm:text-sm text-muted flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span>Instant Confirmation · Pay at Hotel or Online · Local ID Accepted</span>
+            </div>
+          </div>
+
+          <!-- Booking Inputs Grid -->
+          <form id="hero-booking-form" onsubmit="handleHeroBookingSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+            <!-- Property Selector -->
+            <div class="lg:col-span-3">
+              <label for="hero-property" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Select Location
+              </label>
+              <div class="relative">
+                <select
+                  id="hero-property"
+                  class="w-full appearance-none rounded-xl border border-stone-300 bg-ivory/60 px-3.5 py-3 pr-9 text-sm font-medium text-espresso focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                >
+                  <option value="Gallivanto Inn – Badli (North Delhi)">Gallivanto Inn – Badli</option>
+                  <option value="Gallivanto Inn – Rohini (Sector 18)">Gallivanto Inn – Rohini</option>
+                </select>
+                <i class="fa-solid fa-chevron-down text-xs text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <!-- Duration Slot (Shown for Hourly) / Guests (Shown for Overnight) -->
+            <div id="hero-duration-wrapper" class="lg:col-span-3">
+              <label for="hero-duration" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Hourly Slot Package
+              </label>
+              <div class="relative">
+                <select
+                  id="hero-duration"
+                  class="w-full appearance-none rounded-xl border border-stone-300 bg-ivory/60 px-3.5 py-3 pr-9 text-sm font-medium text-espresso focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                >
+                  <option value="3 Hours (₹999)">3 Hours — ₹999 + taxes</option>
+                  <option value="6 Hours (₹1,499)">6 Hours — ₹1,499 + taxes</option>
+                  <option value="12 Hours (₹2,199)">12 Hours — ₹2,199 + taxes</option>
+                </select>
+                <i class="fa-solid fa-chevron-down text-xs text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <div id="hero-guests-wrapper" class="hidden lg:col-span-3">
+              <label for="hero-guests" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Room &amp; Guests
+              </label>
+              <div class="relative">
+                <select
+                  id="hero-guests"
+                  class="w-full appearance-none rounded-xl border border-stone-300 bg-ivory/60 px-3.5 py-3 pr-9 text-sm font-medium text-espresso focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                >
+                  <option value="1 Deluxe Room · 2 Adults (₹2,499/night)">1 Deluxe Room · 2 Adults</option>
+                  <option value="1 Deluxe Room · 1 Adult (₹2,199/night)">1 Deluxe Room · 1 Adult</option>
+                  <option value="2 Deluxe Rooms · 4 Adults">2 Deluxe Rooms · 4 Adults</option>
+                </select>
+                <i class="fa-solid fa-chevron-down text-xs text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <!-- Date Picker -->
+            <div class="lg:col-span-2">
+              <label for="hero-date" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Check-in Date
+              </label>
+              <input
+                type="date"
+                id="hero-date"
+                required
+                class="w-full rounded-xl border border-stone-300 bg-ivory/60 px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+              />
+            </div>
+
+            <!-- Check-in Time -->
+            <div class="lg:col-span-2">
+              <label for="hero-time" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                Check-in Time
+              </label>
+              <div class="relative">
+                <select
+                  id="hero-time"
+                  class="w-full appearance-none rounded-xl border border-stone-300 bg-ivory/60 px-3.5 py-3 pr-9 text-sm font-medium text-espresso focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
+                >
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="12:00 PM" selected>12:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="08:00 PM">08:00 PM</option>
+                  <option value="Flexible / Walk-in">Flexible Arrival</option>
+                </select>
+                <i class="fa-regular fa-clock text-xs text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="sm:col-span-2 lg:col-span-2">
+              <button
+                type="submit"
+                id="hero-submit-btn"
+                class="w-full py-3.5 px-4 rounded-xl bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Book Hourly Slot</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOURLY STAYS HIGHLIGHT SECTION ==================== -->
+  <section id="hourly-stays" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amberwarm text-xs font-bold uppercase tracking-wider mb-3">
+        <i class="fa-regular fa-clock"></i> Pay Only For The Hours You Stay
+      </span>
+      <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-espresso leading-tight">
+        Flexible Day-Use &amp; Hourly Stays
+      </h2>
+      <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
+        Why pay for a full 24-hour night when you only need a quiet, sanitized room for a few hours? Ideal for transit layovers, work-from-hotel sessions, doctor visits, or refreshing breaks in North &amp; North-West Delhi.
+      </p>
+    </div>
+
+    <!-- 3 Hourly Pricing Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+      <!-- 3 Hours Card -->
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/90 shadow-soft hover:shadow-card transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-sand text-espresso text-xs font-bold uppercase tracking-wider">
+              Quick Refresh
+            </span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+              Available 24×7
+            </span>
+          </div>
+          <h3 class="font-serif-display text-2xl font-bold text-espresso">3 Hours Stay</h3>
+          <p class="text-sm text-muted mt-1">Best for transit layovers, freshening up &amp; short rests.</p>
+
+          <div class="mt-6 pb-6 border-b border-stone-200 flex items-baseline gap-2">
+            <span class="font-serif-display text-4xl font-bold text-espresso">₹999</span>
+            <span class="text-xs text-muted font-medium">/ 3 hrs · all basic amenities</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-espresso/90">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Private Air-Conditioned Deluxe Room
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> High-Speed Complimentary Wi-Fi
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Fresh Linen, Towels &amp; Bath Kit
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Flexible Check-in (Badli or Rohini)
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Couple &amp; Valid Govt. ID Friendly
+            </li>
+          </ul>
+        </div>
+
+        <button
+          onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+          class="mt-8 w-full py-3.5 px-5 rounded-xl bg-sand hover:bg-forest text-espresso hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+        >
+          <span>Book 3 Hrs · ₹999</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- 6 Hours Card (Most Popular) -->
+      <div class="bg-forest text-white rounded-3xl p-7 sm:p-8 border-2 border-amberwarm shadow-card relative flex flex-col justify-between transform md:-translate-y-2">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amberwarm text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow">
+          Most Popular Day-Use
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-4 mt-1">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider">
+              Half-Day Comfort
+            </span>
+            <span class="text-xs font-semibold text-amber-300">
+              ★ Guest Favourite
+            </span>
+          </div>
+          <h3 class="font-serif-display text-2xl font-bold text-white">6 Hours Stay</h3>
+          <p class="text-sm text-stone-300 mt-1">Ideal for work-from-hotel, meetings &amp; relaxed daytime breaks.</p>
+
+          <div class="mt-6 pb-6 border-b border-white/15 flex items-baseline gap-2">
+            <span class="font-serif-display text-4xl font-bold text-amber-300">₹1,499</span>
+            <span class="text-xs text-stone-300 font-medium">/ 6 hrs · flexible slot</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-stone-100">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-amber-300"></i> Private Air-Conditioned Deluxe Room
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-amber-300"></i> Dedicated Work Desk &amp; Fast Wi-Fi
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-amber-300"></i> Tea/Coffee Maker &amp; In-Room Dining
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-amber-300"></i> Free Parking &amp; 24×7 Power Backup
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-amber-300"></i> Instant Confirmation · Zero Hidden Fees
+            </li>
+          </ul>
+        </div>
+
+        <button
+          onclick="openBookingModal({ stayType: 'hourly', duration: '6 Hours (₹1,499)' })"
+          class="mt-8 w-full py-3.5 px-5 rounded-xl bg-amberwarm hover:bg-amber-600 text-white font-semibold text-sm transition shadow-lg flex items-center justify-center gap-2"
+        >
+          <span>Book 6 Hrs · ₹1,499</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- 12 Hours Card -->
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/90 shadow-soft hover:shadow-card transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-sand text-espresso text-xs font-bold uppercase tracking-wider">
+              Extended Day / Night
+            </span>
+            <span class="text-xs font-semibold text-forest bg-teal-50 px-2.5 py-1 rounded-full">
+              Best Value
+            </span>
+          </div>
+          <h3 class="font-serif-display text-2xl font-bold text-espresso">12 Hours Stay</h3>
+          <p class="text-sm text-muted mt-1">Full day-use or short overnight halt without paying 24-hr tariff.</p>
+
+          <div class="mt-6 pb-6 border-b border-stone-200 flex items-baseline gap-2">
+            <span class="font-serif-display text-4xl font-bold text-espresso">₹2,199</span>
+            <span class="text-xs text-muted font-medium">/ 12 hrs · any check-in</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-espresso/90">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Spacious Deluxe Room with Cozy Bedding
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> High-Speed Wi-Fi &amp; Smart LED TV
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Home-Style Dining Menu Available
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> 24×7 Front Desk &amp; Prompt Housekeeping
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-check text-forest"></i> Easy Upgrade to Overnight Stay
+            </li>
+          </ul>
+        </div>
+
+        <button
+          onclick="openBookingModal({ stayType: 'hourly', duration: '12 Hours (₹2,199)' })"
+          class="mt-8 w-full py-3.5 px-5 rounded-xl bg-sand hover:bg-forest text-espresso hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+        >
+          <span>Book 12 Hrs · ₹2,199</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROPERTIES SECTION ==================== -->
+  <section id="properties" class="py-16 sm:py-24 bg-sand/70 border-y border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberwarm block mb-2">
+            Our Properties
+          </span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-espresso leading-tight">
+            Find Your Gallivanto Inn — Two convenient addresses across Delhi
+          </h2>
+        </div>
+        <p class="text-muted text-sm sm:text-base max-w-md">
+          Both locations offer identical standards of cleanliness, warm service, and flexible hourly or overnight check-ins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <!-- PROPERTY 01: BADLI -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft hover:shadow-card transition flex flex-col">
+          <div class="relative h-64 sm:h-72 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/800x500/1F3A3D/FAF8F5?text=Gallivanto+Inn+Badli'"
+              alt="Gallivanto Inn Badli North Delhi Room"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-forest/95 text-white text-xs font-bold tracking-wider uppercase shadow">
+                Property 01 · North Delhi
+              </span>
+            </div>
+            <div class="absolute bottom-4 right-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur text-espresso text-xs font-bold shadow">
+                Hourly From ₹999
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso">
+                  Gallivanto Inn – Badli
+                </h3>
+                <a href="tel:+919811766161" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-amberwarm transition">
+                  <i class="fa-solid fa-phone text-xs"></i> +91 98117 66161
+                </a>
+              </div>
+
+              <p class="text-xs sm:text-sm text-muted flex items-start gap-2 mb-4">
+                <i class="fa-solid fa-location-dot text-amberwarm mt-1"></i>
+                <span>Building No. 60, Near Primary School, Badli, Delhi – 110042</span>
+              </p>
+
+              <p class="text-sm sm:text-base text-espresso/85 leading-relaxed mb-6">
+                A calm, well-connected base in North Delhi with easy reach to Badli Industrial Area, Samaypur Badli Metro, Netaji Subhash Place, and the outer-ring commercial belt.
+              </p>
+
+              <!-- Amenities Tags -->
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-wifi text-forest mr-1"></i> Free Wi-Fi
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-bell-concierge text-forest mr-1"></i> 24×7 Front Desk
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-utensils text-forest mr-1"></i> In-house Dining
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-bolt text-forest mr-1"></i> Power Backup
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-square-parking text-forest mr-1"></i> Parking
+                </span>
+              </div>
+            </div>
+
+            <!-- Dual CTAs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-stone-200">
+              <button
+                onclick="openBookingModal({ property: 'Gallivanto Inn – Badli (North Delhi)', stayType: 'hourly', duration: '3 Hours (₹999)' })"
+                class="py-3 px-4 rounded-xl bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-regular fa-clock"></i> Book Hourly (From ₹999)
+              </button>
+              <button
+                onclick="openBookingModal({ property: 'Gallivanto Inn – Badli (North Delhi)', stayType: 'overnight' })"
+                class="py-3 px-4 rounded-xl bg-forest hover:bg-forestdark text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-solid fa-bed"></i> Book Overnight Stay
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROPERTY 02: ROHINI -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-soft hover:shadow-card transition flex flex-col">
+          <div class="relative h-64 sm:h-72 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/800x500/1F3A3D/FAF8F5?text=Gallivanto+Inn+Rohini'"
+              alt="Gallivanto Inn Rohini Sector 18 Delhi Room"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-forest/95 text-white text-xs font-bold tracking-wider uppercase shadow">
+                Property 02 · North-West Delhi
+              </span>
+            </div>
+            <div class="absolute bottom-4 right-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur text-espresso text-xs font-bold shadow">
+                Hourly From ₹999
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso">
+                  Gallivanto Inn – Rohini
+                </h3>
+                <a href="tel:+919891766161" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-amberwarm transition">
+                  <i class="fa-solid fa-phone text-xs"></i> +91 98917 66161
+                </a>
+              </div>
+
+              <p class="text-xs sm:text-sm text-muted flex items-start gap-2 mb-4">
+                <i class="fa-solid fa-location-dot text-amberwarm mt-1"></i>
+                <span>H-3/27, Sector 18, Rohini, Delhi – 110089</span>
+              </p>
+
+              <p class="text-sm sm:text-base text-espresso/85 leading-relaxed mb-6">
+                Situated in the peaceful residential heart of Rohini Sector 18, close to local markets, major hospitals, Rohini Sector 18-19 Metro Station, and shopping hubs.
+              </p>
+
+              <!-- Amenities Tags -->
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-wifi text-forest mr-1"></i> Free Wi-Fi
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-bell-concierge text-forest mr-1"></i> 24×7 Front Desk
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-plate-wheat text-forest mr-1"></i> Room Service
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-bolt text-forest mr-1"></i> Power Backup
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-ivory border border-stone-200 text-xs font-medium text-espresso">
+                  <i class="fa-solid fa-square-parking text-forest mr-1"></i> Parking
+                </span>
+              </div>
+            </div>
+
+            <!-- Dual CTAs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-stone-200">
+              <button
+                onclick="openBookingModal({ property: 'Gallivanto Inn – Rohini (Sector 18)', stayType: 'hourly', duration: '3 Hours (₹999)' })"
+                class="py-3 px-4 rounded-xl bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-regular fa-clock"></i> Book Hourly (From ₹999)
+              </button>
+              <button
+                onclick="openBookingModal({ property: 'Gallivanto Inn – Rohini (Sector 18)', stayType: 'overnight' })"
+                class="py-3 px-4 rounded-xl bg-forest hover:bg-forestdark text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-solid fa-bed"></i> Book Overnight Stay
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE GALLIVANTO STANDARD SECTION ==================== -->
+  <section id="standard" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberwarm block mb-2">
+        Why Guests Choose Us
+      </span>
+      <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-espresso leading-tight">
+        The Gallivanto Standard
+      </h2>
+      <p class="mt-4 text-muted text-base sm:text-lg">
+        Whether you check in for 3 hours between meetings or stay for a week, every visit is backed by our four core hospitality promises.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+      <!-- Feature 1 -->
+      <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-soft hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-amberwarm flex items-center justify-center text-xl mb-5">
+          <i class="fa-solid fa-bed"></i>
+        </div>
+        <h3 class="font-serif-display text-xl font-bold text-espresso mb-2.5">Restful Rooms</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Crisp, sanitized fresh linen, comfortable mattresses, climate-controlled AC, and quiet interiors crafted for deep, uninterrupted rest.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-soft hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-forest flex items-center justify-center text-xl mb-5">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <h3 class="font-serif-display text-xl font-bold text-espresso mb-2.5">Home-style Dining</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Freshly prepared, hearty Indian meals, snacks, and hot masala chai or coffee served right to your room throughout the day.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-soft hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-amberwarm flex items-center justify-center text-xl mb-5">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+        <h3 class="font-serif-display text-xl font-bold text-espresso mb-2.5">Round-the-clock Service</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          24×7 front desk support for seamless late-night or early-morning hourly check-ins, prompt housekeeping, and local travel help.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="bg-white rounded-3xl p-7 border border-stone-200/80 shadow-soft hover:-translate-y-1 transition">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-forest flex items-center justify-center text-xl mb-5">
+          <i class="fa-solid fa-train-subway"></i>
+        </div>
+        <h3 class="font-serif-display text-xl font-bold text-espresso mb-2.5">Well-connected</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Strategically located minutes from Delhi Metro stations, Outer Ring Road, GT Karnal Road, and key business corridors.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Callout Banner -->
+    <div class="mt-14 rounded-3xl bg-forest text-white p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-card">
+      <div class="max-w-2xl text-center lg:text-left">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Need a Room Today?
+        </span>
+        <h3 class="font-serif-display text-2xl sm:text-3xl font-bold leading-snug">
+          Instant Hourly &amp; Overnight Reservations at Badli &amp; Rohini
+        </h3>
+        <p class="text-stone-300 text-sm sm:text-base mt-2">
+          Lock in your preferred 3-hour, 6-hour, 12-hour, or overnight slot in under 30 seconds. Direct hotel rates with zero middleman commission.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+        <button
+          onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+          class="px-6 py-3.5 rounded-full bg-amberwarm hover:bg-amber-600 text-white font-semibold text-sm transition shadow-lg flex items-center gap-2"
+        >
+          <i class="fa-regular fa-clock"></i> Book Hourly Slot
+        </button>
+        <button
+          onclick="openBookingModal({ stayType: 'overnight' })"
+          class="px-6 py-3.5 rounded-full bg-white text-forest hover:bg-sand font-semibold text-sm transition shadow"
+        >
+          Book Overnight Stay
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="contact" class="bg-espresso text-stone-300 pt-16 pb-24 sm:pb-16 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
+        <!-- Brand Column -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-forest text-amber-300 flex items-center justify-center">
+              <span class="font-serif-display text-xl font-bold">G</span>
+            </div>
+            <div>
+              <span class="font-serif-display text-xl font-bold text-white block leading-none">Gallivanto Inn</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 block mt-1">New Delhi</span>
+            </div>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed mb-5">
+            Warm, reliable boutique hospitality across North &amp; North-West Delhi. Offering flexible 3, 6 &amp; 12-hour day-use rooms and restful overnight stays.
+          </p>
+          <button
+            onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amberwarm/20 border border-amberwarm/50 text-amber-300 hover:bg-amberwarm hover:text-white text-xs font-semibold transition"
+          >
+            <i class="fa-regular fa-clock"></i> Quick Hourly Reservation
+          </button>
+        </div>
+
+        <!-- Badli Address -->
+        <div>
+          <h4 class="font-serif-display text-lg font-semibold text-white mb-4">Gallivanto Inn – Badli</h4>
+          <ul class="space-y-3 text-sm text-stone-400">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+              <span>Building No. 60, Near Primary School, Badli, Delhi – 110042</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-amber-400"></i>
+              <a href="tel:+919811766161" class="hover:text-white transition">+91 98117 66161</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-amber-400"></i>
+              <a href="mailto:gallivatoinn@gmail.com" class="hover:text-white transition">gallivatoinn@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Rohini Address -->
+        <div>
+          <h4 class="font-serif-display text-lg font-semibold text-white mb-4">Gallivanto Inn – Rohini</h4>
+          <ul class="space-y-3 text-sm text-stone-400">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+              <span>H-3/27, Sector 18, Rohini, Delhi – 110089</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-amber-400"></i>
+              <a href="tel:+919891766161" class="hover:text-white transition">+91 98917 66161</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-amber-400"></i>
+              <a href="mailto:Gallivantoinn@gmail.com" class="hover:text-white transition">Gallivantoinn@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif-display text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-stone-400">
+            <li><a href="#hourly-stays" class="hover:text-amber-300 transition">Hourly Stays (3 / 6 / 12 Hrs)</a></li>
+            <li><a href="#properties" class="hover:text-amber-300 transition">Badli Property</a></li>
+            <li><a href="#properties" class="hover:text-amber-300 transition">Rohini Sector 18 Property</a></li>
+            <li><a href="#standard" class="hover:text-amber-300 transition">The Gallivanto Standard</a></li>
+            <li>
+              <button onclick="openBookingModal({ stayType: 'overnight' })" class="hover:text-amber-300 transition text-left">
+                Book a Room Online
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>&copy; 2026 Gallivanto Inn. All rights reserved.</p>
+        <p>Check-in with Valid Government Photo ID · Couple Friendly · 24×7 Front Desk</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY FLOATING HOURLY BOOKING CTA ==================== -->
+  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+    <button
+      onclick="openBookingModal({ stayType: 'hourly', duration: '3 Hours (₹999)' })"
+      class="group flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-amberwarm hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm shadow-2xl border border-amber-300/40 transition transform hover:scale-105 cursor-pointer"
+    >
+      <span class="relative flex h-2.5 w-2.5 pulse-dot">
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+      </span>
+      <span>Book Hourly Stay</span>
+      <span class="bg-black/20 px-2 py-0.5 rounded-full text-[11px] font-bold">₹999+</span>
+    </button>
+  </div>
+
+  <!-- ==================== INTERACTIVE BOOKING MODAL ==================== -->
+  <div
+    id="booking-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-stone-200 my-8 animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Header -->
+      <div class="bg-forest text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold block">
+            Direct Hotel Reservation
+          </span>
+          <h3 id="modal-title" class="font-serif-display text-xl sm:text-2xl font-bold">
+            Reserve Your Stay at Gallivanto Inn
+          </h3>
+        </div>
+        <button
+          onclick="closeBookingModal()"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body: Form View -->
+      <form id="modal-booking-form" onsubmit="submitModalBooking(event)" class="p-6 sm:p-7 space-y-5">
+        <!-- Stay Type Toggle -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">
+            1. Select Stay Type
+          </label>
+          <div class="grid grid-cols-2 gap-3 p-1.5 bg-sand rounded-2xl">
+            <button
+              type="button"
+              id="modal-type-hourly"
+              onclick="setModalStayType('hourly')"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-amberwarm text-white shadow-sm flex items-center justify-center gap-2"
+            >
+              <i class="fa-regular fa-clock"></i> Hourly Stay (3/6/12h)
+            </button>
+            <button
+              type="button"
+              id="modal-type-overnight"
+              onclick="setModalStayType('overnight')"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-moon"></i> Overnight Stay
+            </button>
+          </div>
+        </div>
+
+        <!-- Property & Package Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-property" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              2. Choose Property
+            </label>
+            <select
+              id="modal-property"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none"
+            >
+              <option value="Gallivanto Inn – Badli (North Delhi)">Gallivanto Inn – Badli</option>
+              <option value="Gallivanto Inn – Rohini (Sector 18)">Gallivanto Inn – Rohini</option>
+            </select>
+          </div>
+
+          <div id="modal-duration-group">
+            <label for="modal-duration" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              3. Hourly Package
+            </label>
+            <select
+              id="modal-duration"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none"
+            >
+              <option value="3 Hours (₹999)">3 Hours — ₹999</option>
+              <option value="6 Hours (₹1,499)">6 Hours — ₹1,499</option>
+              <option value="12 Hours (₹2,199)">12 Hours — ₹2,199</option>
+            </select>
+          </div>
+
+          <div id="modal-nights-group" class="hidden">
+            <label for="modal-nights" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              3. Overnight Plan
+            </label>
+            <select
+              id="modal-nights"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none"
+            >
+              <option value="1 Night · Deluxe Room (₹2,499)">1 Night — ₹2,499</option>
+              <option value="2 Nights · Deluxe Room (₹4,799)">2 Nights — ₹4,799</option>
+              <option value="3+ Nights · Custom Corporate Rate">3+ Nights — Special Rate</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date & Check-in Time -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-date" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Check-in Date
+            </label>
+            <input
+              type="date"
+              id="modal-date"
+              required
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="modal-time" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Preferred Check-in Time
+            </label>
+            <select
+              id="modal-time"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-espresso focus:border-forest focus:outline-none"
+            >
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="12:00 PM" selected>12:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="06:00 PM">06:00 PM</option>
+              <option value="08:00 PM">08:00 PM</option>
+              <option value="10:00 PM">10:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Guest Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Guest Full Name *
+            </label>
+            <input
+              type="text"
+              id="modal-name"
+              required
+              placeholder="e.g., Aarav Sharma"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm text-espresso focus:border-forest focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="modal-phone" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Mobile / WhatsApp Number *
+            </label>
+            <input
+              type="tel"
+              id="modal-phone"
+              required
+              placeholder="+91 98XXX XXXXX"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm text-espresso focus:border-forest focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-check-circle"></i> Confirm Reservation &amp; Get Instant Voucher
+          </button>
+          <p class="text-[11px] text-center text-muted mt-2.5">
+            No advance payment required to hold your slot · Pay securely at the reception desk.
+          </p>
+        </div>
+      </form>
+
+      <!-- Modal Body: Confirmation Summary View -->
+      <div id="modal-confirmation" class="hidden p-6 sm:p-8 text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Booking Request Logged</span>
+          <h4 class="font-serif-display text-2xl font-bold text-espresso mt-1">We Look Forward to Hosting You!</h4>
+          <p class="text-sm text-muted mt-1">Reference ID: <strong id="conf-ref" class="text-espresso">GI-2026-849</strong></p>
+        </div>
+
+        <!-- Summary Box -->
+        <div id="conf-summary-box" class="bg-ivory border border-stone-200 rounded-2xl p-4 text-left text-sm space-y-2 text-espresso">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Direct WhatsApp & Call Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a
+            id="conf-whatsapp-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i> Send on WhatsApp
+          </a>
+          <a
+            id="conf-call-link"
+            href="tel:+919811766161"
+            class="py-3 px-4 rounded-xl bg-forest hover:bg-forestdark text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow"
+          >
+            <i class="fa-solid fa-phone"></i> Call Front Desk
+          </a>
+        </div>
+
+        <button
+          onclick="closeBookingModal()"
+          class="text-xs font-semibold text-muted hover:text-espresso underline pt-1"
+        >
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Set default date to today for both Hero and Modal date pickers
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const heroDate = document.getElementById('hero-date');
+      const modalDate = document.getElementById('modal-date');
+      if (heroDate) {
+        heroDate.value = today;
+        heroDate.min = today;
+      }
+      if (modalDate) {
+        modalDate.value = today;
+        modalDate.min = today;
+      }
+
+      // Mobile navigation toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+    });
+
+    // State for Hero Booking Bar
+    let currentHeroStayType = 'hourly';
+
+    function setHeroTab(type) {
+      currentHeroStayType = type;
+      const tabHourly = document.getElementById('tab-hourly');
+      const tabOvernight = document.getElementById('tab-overnight');
+      const durationWrapper = document.getElementById('hero-duration-wrapper');
+      const guestsWrapper = document.getElementById('hero-guests-wrapper');
+      const submitBtn = document.getElementById('hero-submit-btn');
+
+      if (type === 'hourly') {
+        tabHourly.className = 'px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-forest text-white shadow-sm flex items-center gap-2';
+        tabOvernight.className = 'px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center gap-2';
+        durationWrapper.classList.remove('hidden');
+        guestsWrapper.classList.add('hidden');
+        submitBtn.innerHTML = '<span>Book Hourly Slot</span> <i class="fa-solid fa-arrow-right text-xs"></i>';
+        submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-amberwarm hover:bg-amber-700 text-white font-semibold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer';
+      } else {
+        tabOvernight.className = 'px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-forest text-white shadow-sm flex items-center gap-2';
+        tabHourly.className = 'px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center gap-2';
+        durationWrapper.classList.add('hidden');
+        guestsWrapper.classList.remove('hidden');
+        submitBtn.innerHTML = '<span>Book Overnight</span> <i class="fa-solid fa-arrow-right text-xs"></i>';
+        submitBtn.className = 'w-full py-3.5 px-4 rounded-xl bg-forest hover:bg-forestdark text-white font-semibold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer';
+      }
+    }
+
+    function handleHeroBookingSubmit(e) {
+      e.preventDefault();
+      const property = document.getElementById('hero-property').value;
+      const duration = document.getElementById('hero-duration').value;
+      const date = document.getElementById('hero-date').value;
+      const time = document.getElementById('hero-time').value;
+
+      openBookingModal({
+        property,
+        stayType: currentHeroStayType,
+        duration,
+        date,
+        time
+      });
+    }
+
+    // Modal State & Controls
+    let currentModalStayType = 'hourly';
+
+    function setModalStayType(type) {
+      currentModalStayType = type;
+      const btnHourly = document.getElementById('modal-type-hourly');
+      const btnOvernight = document.getElementById('modal-type-overnight');
+      const durationGroup = document.getElementById('modal-duration-group');
+      const nightsGroup = document.getElementById('modal-nights-group');
+
+      if (type === 'hourly') {
+        btnHourly.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-amberwarm text-white shadow-sm flex items-center justify-center gap-2';
+        btnOvernight.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center justify-center gap-2';
+        durationGroup.classList.remove('hidden');
+        nightsGroup.classList.add('hidden');
+      } else {
+        btnOvernight.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-forest text-white shadow-sm flex items-center justify-center gap-2';
+        btnHourly.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-espresso/80 hover:text-espresso flex items-center justify-center gap-2';
+        durationGroup.classList.add('hidden');
+        nightsGroup.classList.remove('hidden');
+      }
+    }
+
+    function openBookingModal(options = {}) {
+      const modal = document.getElementById('booking-modal');
+      const form = document.getElementById('modal-booking-form');
+      const confirmation = document.getElementById('modal-confirmation');
+
+      // Reset view to form
+      form.classList.remove('hidden');
+      confirmation.classList.add('hidden');
+
+      // Pre-fill fields if provided
+      if (options.stayType) {
+        setModalStayType(options.stayType);
+      } else {
+        setModalStayType('hourly');
+      }
+
+      if (options.property) {
+        document.getElementById('modal-property').value = options.property;
+      }
+      if (options.duration) {
+        document.getElementById('modal-duration').value = options.duration;
+      }
+      if (options.date) {
+        document.getElementById('modal-date').value = options.date;
+      }
+      if (options.time) {
+        const timeSelect = document.getElementById('modal-time');
+        for (let i = 0; i < timeSelect.options.length; i++) {
+          if (timeSelect.options[i].value === options.time) {
+            timeSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on outside click or Escape key
+    document.getElementById('booking-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'booking-modal') {
+        closeBookingModal();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBookingModal();
+      }
+    });
+
+    function submitModalBooking(e) {
+      e.preventDefault();
+
+      const property = document.getElementById('modal-property').value;
+      const plan = currentModalStayType === 'hourly'
+        ? document.getElementById('modal-duration').value
+        : document.getElementById('modal-nights').value;
+      const date = document.getElementById('modal-date').value;
+      const time = document.getElementById('modal-time').value;
+      const name = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+
+      const refNumber = 'GI-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('conf-ref').textContent = refNumber;
+
+      // Determine property-specific contact phone
+      const isRohini = property.toLowerCase().includes('rohini');
+      const hotelPhoneRaw = isRohini ? '919891766161' : '919811766161';
+      const hotelPhoneDisplay = isRohini ? '+91 98917 66161' : '+91 98117 66161';
+
+      // Render summary
+      const summaryBox = document.getElementById('conf-summary-box');
+      summaryBox.innerHTML = `
+        <div class="flex justify-between border-b border-stone-200 pb-2">
+          <span class="text-muted">Guest Name:</span>
+          <span class="font-semibold">${escapeHTML(name)}</span>
+        </div>
+        <div class="flex justify-between border-b border-stone-200 pb-2">
+          <span class="text-muted">Property:</span>
+          <span class="font-semibold text-right">${escapeHTML(property)}</span>
+        </div>
+        <div class="flex justify-between border-b border-stone-200 pb-2">
+          <span class="text-muted">Stay Package:</span>
+          <span class="font-semibold text-amberwarm">${currentModalStayType === 'hourly' ? 'Hourly · ' : 'Overnight · '}${escapeHTML(plan)}</span>
+        </div>
+        <div class="flex justify-between border-b border-stone-200 pb-2">
+          <span class="text-muted">Check-in:</span>
+          <span class="font-semibold">${escapeHTML(date)} at ${escapeHTML(time)}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Desk Contact:</span>
+          <span class="font-semibold">${hotelPhoneDisplay}</span>
+        </div>
+      `;
+
+      // Prepare WhatsApp pre-filled link
+      const waText = encodeURIComponent(
+        `Hello Gallivanto Inn! I'd like to confirm my reservation:\n` +
+        `• Ref ID: ${refNumber}\n` +
+        `• Property: ${property}\n` +
+        `• Stay Type: ${currentModalStayType === 'hourly' ? 'Hourly Stay' : 'Overnight Stay'} (${plan})\n` +
+        `• Check-in: ${date} at ${time}\n` +
+        `• Guest: ${name} (${phone})`
+      );
+      document.getElementById('conf-whatsapp-link').href = `https://wa.me/${hotelPhoneRaw}?text=${waText}`;
+      document.getElementById('conf-call-link').href = `tel:+${hotelPhoneRaw}`;
+
+      // Switch modal view
+      document.getElementById('modal-booking-form').classList.add('hidden');
+      document.getElementById('modal-confirmation').classList.remove('hidden');
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[m]);
+    }
+  </script>
+</body>
+</html>
