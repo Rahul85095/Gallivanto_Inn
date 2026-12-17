@@ -74,7 +74,7 @@ export const PROPERTIES: readonly PropertyLocation[] = [
     whatsapp: '919811766161',
     description:
       'A calm, well-connected base in North Delhi with easy reach to Badli Industrial Area, Samaypur Badli Metro, Netaji Subhash Place, and the outer-ring commercial belt.',
-    image: '/images/badli-room.jpg',
+    image: './images/badli-room.jpg',
     amenities: ['Free Wi-Fi', '24×7 Front Desk', 'In-house Dining', 'Power Backup', 'Parking']
   },
   {
@@ -86,7 +86,7 @@ export const PROPERTIES: readonly PropertyLocation[] = [
     whatsapp: '919891766161',
     description:
       'Situated in the peaceful residential heart of Rohini Sector 18, close to local markets, major hospitals, Rohini Sector 18-19 Metro Station, and shopping hubs.',
-    image: '/images/rohini-room.jpg',
+    image: './images/rohini-room.jpg',
     amenities: ['Free Wi-Fi', '24×7 Front Desk', 'Room Service', 'Power Backup', 'Parking']
   }
 ];

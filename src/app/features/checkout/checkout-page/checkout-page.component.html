@@ -2,7 +2,7 @@
   <header class="border-b border-stone-200 bg-white">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
       <a routerLink="/" class="flex items-center gap-3" aria-label="Return to Gallivanto Inn home">
-        <img class="h-12 w-auto sm:h-14" src="/images/gallivanto-logo-dark.png" alt="Gallivanto Inn">
+        <img class="h-12 w-auto sm:h-14" src="./images/gallivanto-logo-dark.png" alt="Gallivanto Inn">
         <span class="text-sm text-stone-600">
           @if (selectedProperty(); as property) {
             {{ property.address }}
@@ -12,9 +12,9 @@
         </span>
       </a>
       <nav class="flex flex-wrap gap-5 text-sm font-medium text-stone-700" aria-label="Booking information">
-        <a class="hover:text-brand-emerald" href="/#properties">Property info</a>
-        <a class="hover:text-brand-emerald" href="/#standard">Facilities</a>
-        <a class="hover:text-brand-emerald" href="/#contact">Contact</a>
+        <a class="hover:text-brand-emerald" href="./#properties">Property info</a>
+        <a class="hover:text-brand-emerald" href="./#standard">Facilities</a>
+        <a class="hover:text-brand-emerald" href="./#contact">Contact</a>
       </nav>
     </div>
   </header>
